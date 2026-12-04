@@ -1,0 +1,27 @@
+#!/bin/bash
+
+echo "=== Estat del Servidor ==="
+echo "Data: $(date)"
+echo ""
+
+echo "--- Ús de Disc ---"
+df -h | grep -v tmpfs
+
+echo ""
+echo "--- Memòria RAM ---"
+free -h
+
+echo ""
+echo "--- Servidors Actius (Exemple: Nginx, SSH) ---"
+systemctl is-active nginx sshd 2>/dev/null || echo "Comprova els noms dels serveis"
+
+echo ""
+echo "--- Usuaris Connectats ---"
+who
+
+echo ""
+echo "--- Últims Registes d'Errors (Últimes 24h) ---"
+journalctl --since "24 hours ago" -p err --no-pager -n 10 || echo "No es poden llegir els logs"
+
+echo ""
+echo "=== Fi del Informe ==="   
